@@ -29,7 +29,7 @@ $xtpl->text('main.table.row');
 <!-- END: main -->                    
 ```
 
-## Vài ví dụ
+## Một vài ví dụ
 
 **Ví dụ 1:Sử dụng xtemplate đơn giản**
 
@@ -62,6 +62,7 @@ echo $xtpl->text( 'main' );
 {NOIDUNG}
 <!-- END: main -->
 ```
+*Chạy file vd1.php để xem kết quả nhé*
 **Ví dụ 2:Sử dụng for trong extemplate**
 
 *Tạo 1 file vd2.php với nội dung như sau*
@@ -98,6 +99,70 @@ echo $xtpl->text( 'main' );
 </ul>
 <!-- END: main -->
 ```
+*Chạy file vd2.php để xem kết quả nhé*
+**Ví dụ 3:Thao tác với mảng**
+
+*Tạo file vd3.php với nội dung như sau*
+``` code
+<?php
+
+$array_data = array
+(        
+          array
+              (
+		'ID' => 1,
+		'first_name' => 'A',
+		'last_name' => 'Nguyen Van'
+	      ),
+          array
+              (
+		'ID' => 2,
+		'first_name' => 'B',
+		'last_name' => 'Nguyen Van'
+	      )
+);
+
+// Chèn XTemplate vào dự án
+require_once 'xtemplate.class.php';
+// Khởi tạo class
+$xtpl = new XTemplate( 'vd3.html', 'template' );
+
+foreach( $array as $rows )
+{
+	// Sử dụng assign, gán giá trị $rows cho DATA
+	$xtpl->assign( 'DATA', $rows );
+	// Sử dụng parse để đánh dấu khối chứa giá trị biến $rows
+	// Cú pháp: Khối ngoài -> khối con, sử dụng dấu chấm
+	$xtpl->parse( 'main.loop' );
+}
+
+// Sử dụng parse, khai báo khối chứa nội dung này
+$xtpl->parse( 'main' );
+
+// In nội dung khôi main ra màn hình
+echo $xtpl->text( 'main' );
+?>
+```
+*Tạo file vd3.html với nội dung như sau*
+``` code
+<!-- BEGIN: main -->
+<table border="1">
+	<tr>
+		<td>ID</td>
+                <td>Tên</td>
+                <td>Họ - tên đệm</td>
+	</tr>
+	<!-- BEGIN: loop -->
+	<tr>
+		<td>{DATA.ID}</td>
+                <td>{DATA.first_name}</td>
+                <td>{DATA.last_name}</td>
+	</tr>
+	<!-- END: loop -->
+</table>
+<!-- END: main -->
+```
+*Chạy file vd3.php và xem kết quả*
 
 
 
