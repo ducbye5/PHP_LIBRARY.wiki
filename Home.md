@@ -2,28 +2,28 @@
 
 ## Thao tác cơ bản
 *đường dẫn tới thư viện*
-``` code
+``` php
 include_once('./xtpl/xtemplate.class.php'); 
 ```
 *khai báo file sử dụng xtemplate  $xtpl = new XTemplate('ten file hien thi(html)','duong dan thu muc');*
-``` code
+``` php
 $xtpl = new XTemplate('vidu1.html');        
 ```
 *Sử dụng cú pháp $xtpl->assign( 'Biến HTML', Giá trị ); để gán giá trị cho biến*
-``` code
+``` php
 $giatri = 1;                          
 $xtpl->assign( 'GIATRI', $giatri );    
 ```
 *Đánh dấu khối cần thưc hiện các đoạn xtemplate. Khối lớn nhất là main sau đó là các khối nhỏ hơn theo cấp*
-``` code
+``` php
 $xtpl->parse('main.table.row');    
 ```
 *In khối ra màn hình*
-``` code
+``` php
 $xtpl->text('main.table.row');    
 ```
 *khai báo các khối có sử dụng xtemplate trong html*
-``` code
+``` php
 <!-- BEGIN: main -->
 {'GIATRI'}
 <!-- END: main -->                    
@@ -34,7 +34,7 @@ $xtpl->text('main.table.row');
 **Ví dụ 1:Sử dụng xtemplate đơn giản**
 
 *Bạn tạo 1 file vd1.php với nội dung như sau*
-``` code
+``` php
 <?php
 
 // Chèn XTemplate vào dự án
@@ -57,7 +57,7 @@ echo $xtpl->text( 'main' );
 ?>
 ```
 *Bạn cần tạo 1 file vd1.html với nội dung như sau*
-``` code
+``` html
 <!-- BEGIN: main -->
 {NOIDUNG}
 <!-- END: main -->
@@ -67,7 +67,7 @@ echo $xtpl->text( 'main' );
 **Ví dụ 2:Sử dụng for trong extemplate**
 
 *Tạo 1 file vd2.php với nội dung như sau*
-``` code
+``` php
 <?php
 
 // Chèn XTemplate vào dự án
@@ -91,7 +91,7 @@ echo $xtpl->text( 'main' );
 ?>
 ```
 *Tạo file vd2.html với nội dung như sau*
-``` code
+``` html
 <!-- BEGIN: main -->
 <ul>
 	<!-- BEGIN: loop -->
@@ -105,7 +105,7 @@ echo $xtpl->text( 'main' );
 **Ví dụ 3:Thao tác với mảng**
 
 *Tạo file vd3.php với nội dung như sau*
-``` code
+``` php
 <?php
 
 $array_data = array
@@ -146,7 +146,7 @@ echo $xtpl->text( 'main' );
 ?>
 ```
 *Tạo file vd3.html với nội dung như sau*
-``` code
+``` html
 <!-- BEGIN: main -->
 <table border="1">
 	<tr>
