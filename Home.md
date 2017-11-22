@@ -25,13 +25,14 @@ $xtpl->text('main.table.row');
 *khai báo các khối có sử dụng xtemplate trong html*
 ``` code
 <!-- BEGIN: main -->
-{Nội dung file html}
+{'GIATRI'}
 <!-- END: main -->                    
 ```
 
 ## Vài ví dụ
 
-**Ví dụ 1**
+**Ví dụ 1:Sử dụng xtemplate đơn giản**
+
 *Bạn tạo 1 file vd1.php với nội dung như sau*
 ``` code
 <?php
@@ -53,14 +54,50 @@ $xtpl->parse( 'main' );
 
 // In nội dung khôi main ra màn hình
 echo $xtpl->text( 'main' );
+?>
 ```
 *Bạn cần tạo 1 file vd1.html với nội dung như sau*
 ``` code
 <!-- BEGIN: main -->
-{CONTENT}
+{NOIDUNG}
 <!-- END: main -->
 ```
-**Ví dụ 2**
+**Ví dụ 2:Sử dụng for trong extemplate**
+
+*Tạo 1 file vd2.php với nội dung như sau*
+``` code
+<?php
+
+// Chèn XTemplate vào dự án
+require_once 'xtemplate.class.php';
+
+// Khởi tạo class
+$xtpl = new XTemplate( 'vd2.html', 'template' );
+
+for( $i=0; $i<=100; $i++ )
+{
+	// Sử dụng assign, gán giá trị $i cho SO
+	$xtpl->assign( 'SO', $i );
+	// Sử dụng parse để đánh dấu khối chứa giá trị biến $i	// Cú pháp: Khối ngoài -> khối con, sử dụng dấu chấm
+	$xtpl->parse( 'main.loop' );
+}
+// Sử dụng parse, khai báo khối chứa nội dung này
+$xtpl->parse( 'main' );
+
+// In nội dung khôi main ra màn hình
+echo $xtpl->text( 'main' );
+?>
+```
+*Tạo file vd2.html với nội dung như sau*
+``` code
+<!-- BEGIN: main -->
+<ul>
+	<!-- BEGIN: loop -->
+	<li>{SO}</li>
+	<!-- END: loop -->
+</ul>
+<!-- END: main -->
+```
 
 
 
