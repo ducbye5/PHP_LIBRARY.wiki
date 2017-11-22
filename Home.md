@@ -63,6 +63,7 @@ echo $xtpl->text( 'main' );
 <!-- END: main -->
 ```
 *Chạy file vd1.php để xem kết quả nhé*
+
 **Ví dụ 2:Sử dụng for trong extemplate**
 
 *Tạo 1 file vd2.php với nội dung như sau*
@@ -100,6 +101,7 @@ echo $xtpl->text( 'main' );
 <!-- END: main -->
 ```
 *Chạy file vd2.php để xem kết quả nhé*
+
 **Ví dụ 3:Thao tác với mảng**
 
 *Tạo file vd3.php với nội dung như sau*
