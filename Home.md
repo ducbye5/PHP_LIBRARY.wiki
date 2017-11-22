@@ -168,7 +168,7 @@ echo $xtpl->text( 'main' );
 
 **Tài liệu tham khảo thêm**
 
-[link1](https://mynukeviet.net/lap-trinh-php/xtemplate-tach-ma-php-va-html-trong-lap-trinh-php-147.html)
+[mynukeviet.net](https://mynukeviet.net/lap-trinh-php/xtemplate-tach-ma-php-va-html-trong-lap-trinh-php-147.html)
 
 
 
