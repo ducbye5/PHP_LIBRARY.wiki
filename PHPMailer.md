@@ -1,5 +1,5 @@
 ## Thư viện sử dụng
-[Download](https://www.facebook.com/)
+
 ## Code
 ```php
 include "testgmail/class.phpmailer.php"; 
