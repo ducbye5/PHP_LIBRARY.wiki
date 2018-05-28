@@ -1,5 +1,3 @@
-## Thư viện sử dụng
-
 ## Code
 ```php
 include "testgmail/class.phpmailer.php"; 
